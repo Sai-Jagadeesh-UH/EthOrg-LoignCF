@@ -1,0 +1,10 @@
+app/node_modules/
+app/dist/
+app/.wrangler/
+app/.dev.vars
+app/.env*
+!app/.env.example
+
+app/.cloudflare/
+
+.DS_Store

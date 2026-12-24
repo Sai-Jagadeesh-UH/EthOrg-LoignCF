@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>EthOrg · Access wireframes</title>
+		<style>
+			:root {
+				--ink: #24372f;
+				--muted: #69776f;
+				--accent: #28654e;
+				--line: #d9e0da;
+				--paper: #fafbf8;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: #edf0eb;
+				color: var(--ink);
+				font:
+					15px/1.5 "Avenir Next",
+					Avenir,
+					Helvetica,
+					sans-serif;
+			}
+			button,
+			input,
+			select {
+				font: inherit;
+			}
+			button,
+			a {
+				cursor: pointer;
+			}
+			header {
+				padding: 28px 4vw 22px;
+				background: var(--paper);
+				border-bottom: 1px solid var(--line);
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 20px;
+			}
+			h1 {
+				font-size: 25px;
+				letter-spacing: -0.7px;
+				margin: 3px 0;
+			}
+			p {
+				margin: 8px 0;
+				color: var(--muted);
+			}
+			.eyebrow {
+				font-size: 11px;
+				letter-spacing: 1.7px;
+				text-transform: uppercase;
+				font-weight: 700;
+			}
+			.pill {
+				border: 1px solid var(--line);
+				border-radius: 20px;
+				padding: 6px 13px;
+				font-size: 12px;
+			}
+			nav {
+				display: flex;
+				gap: 8px;
+			}
+			button {
+				border: 1px solid var(--line);
+				background: transparent;
+				color: var(--ink);
+				border-radius: 6px;
+				padding: 9px 15px;
+			}
+			button.active,
+			.primary {
+				background: var(--accent);
+				color: #fafbf8;
+				border-color: var(--accent);
+			}
+			main {
+				max-width: 1500px;
+				margin: auto;
+				padding: 30px 4vw;
+			}
+			.intro {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 20px;
+			}
+			.frames {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 28px;
+			}
+			.frame-label {
+				display: flex;
+				justify-content: space-between;
+				font-size: 12px;
+				margin-bottom: 9px;
+			}
+			.screen {
+				background: var(--paper);
+				border: 1px solid var(--line);
+				min-height: 600px;
+				display: flex;
+				flex-direction: column;
+				border-radius: 10px;
+				overflow: hidden;
+			}
+			.screen-top {
+				padding: 20px 26px;
+				border-bottom: 1px solid var(--line);
+				font-weight: 700;
+				letter-spacing: -0.5px;
+			}
+			.brandmark {
+				display: inline-grid;
+				place-items: center;
+				width: 25px;
+				height: 25px;
+				background: var(--accent);
+				color: #fafbf8;
+				border-radius: 6px;
+				margin-right: 9px;
+				font-size: 14px;
+			}
+			.form {
+				width: 100%;
+				max-width: 390px;
+				padding: 44px 26px;
+				margin: auto;
+			}
+			h2 {
+				font-size: 29px;
+				line-height: 1.2;
+				letter-spacing: -0.8px;
+				margin: 8px 0 10px;
+			}
+			label {
+				display: block;
+				font-size: 13px;
+				font-weight: 600;
+				margin: 20px 0 7px;
+			}
+			input {
+				width: 100%;
+				border: 1px solid #cdd6cd;
+				background: #fefffc;
+				border-radius: 5px;
+				padding: 12px;
+				color: var(--ink);
+			}
+			input:focus,
+			button:focus-visible,
+			a:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+			.primary {
+				width: 100%;
+				margin-top: 24px;
+				padding: 12px;
+			}
+			.link {
+				border: 0;
+				padding: 0;
+				color: var(--accent);
+				background: none;
+				text-decoration: underline;
+				text-underline-offset: 3px;
+				font-size: 13px;
+			}
+			.forgot {
+				text-align: right;
+				margin-top: 10px;
+			}
+			.foot {
+				text-align: center;
+				margin-top: 24px;
+				font-size: 13px;
+				color: var(--muted);
+			}
+			.screen-bottom {
+				font-size: 11px;
+				color: var(--muted);
+				padding: 16px 24px;
+				text-align: center;
+			}
+			.twocol {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 12px;
+			}
+			.notice {
+				margin-top: 16px;
+				background: #e8eee6;
+				border-radius: 5px;
+				padding: 13px;
+				font-size: 13px;
+			}
+			.notice.error {
+				background: #f6eae2;
+				color: #85452e;
+			}
+			.controls {
+				margin-top: 12px;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+				font-size: 12px;
+				color: var(--muted);
+			}
+			select {
+				border: 1px solid var(--line);
+				padding: 6px;
+				border-radius: 4px;
+				background: var(--paper);
+				max-width: 100%;
+			}
+			.flow {
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				padding: 28px;
+				margin-top: 32px;
+				overflow: auto;
+			}
+			.flow h2 {
+				font-size: 22px;
+			}
+			.flow svg {
+				width: 100%;
+				min-width: 1000px;
+				height: auto;
+			}
+			.flow text {
+				font-family: "Avenir Next", Helvetica, sans-serif;
+				fill: var(--ink);
+				font-size: 14px;
+			}
+			.flow .small {
+				font-size: 11px;
+				fill: var(--muted);
+			}
+			.flow rect {
+				fill: #fafbf8;
+				stroke: #bccabe;
+				stroke-width: 1.4;
+			}
+			.flow .green {
+				fill: #e8eee6;
+			}
+			.flow path {
+				fill: none;
+				stroke: #83988a;
+				stroke-width: 1.5;
+				marker-end: url(#arrow);
+			}
+			.flow .dashed {
+				stroke-dasharray: 5 4;
+			}
+			.hidden {
+				display: none !important;
+			}
+			.print {
+				font-size: 12px;
+			}
+			.caption {
+				font-size: 12px;
+				margin-top: 14px;
+			}
+			@media (max-width: 850px) {
+				header {
+					align-items: flex-start;
+					flex-direction: column;
+				}
+				.frames {
+					grid-template-columns: 1fr;
+				}
+				.screen {
+					min-height: 560px;
+				}
+				.intro {
+					align-items: flex-start;
+					gap: 12px;
+					flex-direction: column;
+				}
+				.form {
+					padding-top: 32px;
+					padding-bottom: 32px;
+				}
+			}
+			@media print {
+				header nav,
+				.controls,
+				.print {
+					display: none;
+				}
+				body {
+					background: white;
+				}
+				main {
+					padding: 10px;
+				}
+				.screen {
+					min-height: 580px;
+				}
+				.flow {
+					break-before: page;
+				}
+				.frames {
+					grid-template-columns: 1fr 1fr;
+				}
+				.flow svg {
+					min-width: 0;
+				}
+				header {
+					padding: 10px;
+				}
+				.form {
+					padding: 20px;
+				}
+				.flow {
+					overflow: visible;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div><h1>EthOrg wireframes</h1></div>
+			<nav aria-label="Review views">
+				<a href="/admin.html" style="padding: 9px; color: var(--accent)"
+					>Admin screens →</a
+				><button class="active" onclick="view('both', this)">
+					Wireframes + flow</button
+				><button onclick="view('flow', this)">Flow only</button
+				><button class="print" onclick="window.print()">
+					Print / Save PDF
+				</button>
+			</nav>
+		</header>
+		<main>
+			<section id="wireframes">
+				<div class="frames">
+					<article>
+						<div class="frame-label"><b id="left-label">01 · Login</b></div>
+						<div class="screen">
+							<div class="screen-top">
+								<span class="brandmark">E</span>EthOrg
+							</div>
+							<div class="form" id="login-area"></div>
+						</div>
+						<div class="controls">
+							<span>Preview login result</span
+							><select id="role">
+								<option value="client">Client account</option>
+								<option value="admin">Admin account</option>
+								<option value="invalid">Incorrect email or password</option>
+								<option value="pending">
+									Registered, setup incomplete
+								</option></select
+							><button onclick="login()">Reset frame</button>
+						</div>
+					</article>
+					<article>
+						<div class="frame-label"><b>02 · Sign up</b></div>
+						<div class="screen">
+							<div class="screen-top">
+								<span class="brandmark">E</span>EthOrg
+							</div>
+							<div class="form" id="signup-area"></div>
+						</div>
+						<div class="controls">
+							<span>Preview registration check</span
+							><select id="registration">
+								<option value="registered">
+									Registered email · First-time signup
+								</option>
+								<option value="missing">Email not registered</option>
+								<option value="existing">Already signed up</option></select
+							><button onclick="signup()">Reset frame</button>
+						</div>
+					</article>
+				</div>
+			</section>
+			<section class="flow" id="flow">
+				<div class="eyebrow">Client presentation / Access journey</div>
+				<h2>From registration to the right workspace.</h2>
+				<p>
+					Solid arrows show navigation. Dashed arrows show retry and return
+					paths. Role is assigned to the account, never chosen during login.
+				</p>
+				<svg
+					viewBox="0 0 1240 790"
+					role="img"
+					aria-label="EthOrg login, signup and password recovery flow"
+				>
+					<defs>
+						<marker
+							id="arrow"
+							markerWidth="8"
+							markerHeight="8"
+							refX="7"
+							refY="4"
+							orient="auto"
+						>
+							<polygon points="0 0,8 4,0 8" fill="#83988a" />
+						</marker>
+					</defs>
+					<rect x="20" y="25" width="235" height="60" rx="7" class="green" />
+					<text x="38" y="50">Admin · Manage clients</text>
+					<text x="38" y="69" class="small">
+						Registers client email in advance
+					</text>
+					<rect x="425" y="25" width="215" height="60" rx="7" />
+					<text x="444" y="51">01 · Login</text>
+					<text x="444" y="70" class="small">Email + password</text>
+					<rect x="830" y="25" width="200" height="60" rx="7" class="green" />
+					<text x="849" y="51">Admin dashboard</text>
+					<text x="849" y="70" class="small">Assigned admin role</text>
+					<rect x="830" y="110" width="200" height="60" rx="7" class="green" />
+					<text x="849" y="136">Client dashboard</text>
+					<text x="849" y="155" class="small">Assigned client role</text>
+					<path d="M640 45 H830" />
+					<text x="675" y="35" class="small">Valid login · Admin</text>
+					<path d="M640 65 H745 V140 H830" />
+					<text x="653" y="125" class="small">Valid login · Client</text>
+					<path d="M460 85 V125 H350 V55 H425" class="dashed" />
+					<text x="208" y="117" class="small">Invalid credentials → Retry</text>
+					<text x="208" y="136" class="small">
+						Setup incomplete → Choose Sign up
+					</text>
+					<rect x="425" y="205" width="215" height="65" rx="7" />
+					<text x="444" y="232">02 · Sign up</text>
+					<text x="444" y="252" class="small">Check registered email</text>
+					<path d="M530 85 V205" />
+					<text x="541" y="180" class="small">Choose Sign up</text>
+					<path d="M138 85 V238 H425" />
+					<text x="150" y="226" class="small">Email eligible for signup</text>
+					<rect x="20" y="325" width="330" height="90" rx="7" />
+					<text x="38" y="353">Email not registered</text>
+					<text x="38" y="376" class="small">
+						“This email isn’t registered. Please contact the
+					</text>
+					<text x="38" y="393" class="small">
+						admin team to register before signing up.”
+					</text>
+					<rect x="425" y="325" width="300" height="90" rx="7" />
+					<text x="443" y="353">Complete account details</text>
+					<text x="443" y="376" class="small">
+						Name · Mobile number · Password
+					</text>
+					<text x="443" y="393" class="small">
+						Confirm password · Create account
+					</text>
+					<rect x="830" y="325" width="330" height="90" rx="7" />
+					<text x="848" y="353">Already signed up</text>
+					<text x="848" y="376" class="small">
+						“You already have an account.
+					</text>
+					<text x="848" y="393" class="small">Please log in.”</text>
+					<path d="M455 270 V295 H185 V325" />
+					<text x="220" y="287" class="small">Not registered</text>
+					<path d="M575 270 V325" />
+					<text x="587" y="300" class="small">Registered · New</text>
+					<path d="M620 270 V295 H995 V325" />
+					<text x="845" y="286" class="small">Already activated</text>
+					<path d="M20 370 H5 V238 H20" class="dashed" />
+					<text x="25" y="446" class="small">
+						Stay on signup · Correct email or contact admin
+					</text>
+					<rect x="425" y="470" width="300" height="60" rx="7" class="green" />
+					<text x="443" y="496">Account setup complete</text>
+					<text x="443" y="515" class="small">Return to 01 · Login</text>
+					<path d="M575 415 V470" />
+					<text x="587" y="449" class="small">Successful signup</text>
+					<path d="M995 415 V500 H725" class="dashed" />
+					<text x="850" y="489" class="small">Return to Login</text>
+					<text x="20" y="590" style="font-size: 17px; font-weight: 600">
+						Password recovery
+					</text>
+					<rect x="20" y="620" width="210" height="70" rx="7" />
+					<text x="38" y="647">03 · Forgot password</text>
+					<text x="38" y="668" class="small">Enter registered email</text>
+					<rect x="320" y="620" width="210" height="70" rx="7" />
+					<text x="338" y="647">04 · Verify email code</text>
+					<text x="338" y="668" class="small">
+						Enter code · Resend available
+					</text>
+					<rect x="620" y="620" width="210" height="70" rx="7" />
+					<text x="638" y="647">05 · Reset password</text>
+					<text x="638" y="668" class="small">New password + confirmation</text>
+					<rect x="930" y="620" width="230" height="70" rx="7" class="green" />
+					<text x="948" y="647">Password reset complete</text>
+					<text x="948" y="668" class="small">Return to 01 · Login</text>
+					<path d="M230 655 H320" />
+					<text x="242" y="642" class="small">Send code</text>
+					<path d="M530 655 H620" />
+					<text x="545" y="642" class="small">Valid code</text>
+					<path d="M830 655 H930" />
+					<text x="843" y="642" class="small">Save password</text>
+					<path d="M425 690 V733 H325 V690" class="dashed" />
+					<text x="335" y="756" class="small">
+						Wrong / expired code → Retry or resend
+					</text>
+					<text x="20" y="716" class="small">From 01 · Forgot password?</text>
+					<text x="20" y="775" class="small">
+						Recovery screens are included in the journey; use the Login frame to
+						preview them.
+					</text>
+				</svg>
+			</section>
+		</main>
+		<script>
+			const area = document.getElementById("login-area"),
+				sa = document.getElementById("signup-area");
+			const field = (label, type = "text", name = "") =>
+				`<label>${label}<input type="${type}" name="${name || label}" required autocomplete="off" placeholder="${type === "password" ? "Enter password" : label === "Email address" ? "you@company.com" : label}"></label>`;
+			function view(mode, b) {
+				document
+					.getElementById("wireframes")
+					.classList.toggle("hidden", mode === "flow");
+				document
+					.querySelectorAll("nav button")
+					.forEach((x) => x.classList.remove("active"));
+				b.classList.add("active");
+			}
+			function login(message = "") {
+				document.getElementById("left-label").textContent = "01 · Login";
+				area.innerHTML = `<h2>Log in</h2>${message ? `<div class="notice" role="status">${message}</div>` : ""}<form id="lf">${field("Email address", "email")}${field("Password", "password")}<div class="forgot"><button type="button" class="link" onclick="forgot()">Forgot password?</button></div><button class="primary">Log in</button></form><div class="foot"><button class="link" onclick="signup();sa.scrollIntoView({behavior:'smooth',block:'center'});sa.querySelector('input').focus({preventScroll:true})">Sign up</button></div>`;
+				document.getElementById("lf").onsubmit = (e) => {
+					e.preventDefault();
+					const role = document.getElementById("role").value;
+					if (role === "invalid" || role === "pending") {
+						login(
+							role === "invalid"
+								? "Email or password is incorrect. Please try again."
+								: "Please sign up to complete your account setup.",
+						);
+						return;
+					}
+					area.innerHTML = `<div class="eyebrow">Login successful</div><h2>${role === "admin" ? "Admin" : "Client"} dashboard</h2><p>Destination placeholder for this wireframe. Account roles determine where users land.</p><button class="primary" onclick="login()">Back to login</button>`;
+				};
+			}
+			function signup() {
+				sa.innerHTML = `<h2>Sign up</h2><form id="sf">${field("Email address", "email")}<div id="signup-message" role="status"></div><div id="details" class="hidden">${field("Full name")}${field("Mobile number", "tel")}${field("Password", "password", "new-password")}${field("Confirm password", "password", "confirm-password")}</div><button class="primary" id="signup-button">Continue</button></form><div class="foot"><button class="link" onclick="login();area.scrollIntoView({behavior:'smooth',block:'center'})">Log in</button></div>`;
+				document
+					.querySelectorAll("#details input")
+					.forEach((x) => (x.disabled = true));
+				let checked = false;
+				document.getElementById("sf").onsubmit = (e) => {
+					e.preventDefault();
+					const result = document.getElementById("registration").value,
+						msg = document.getElementById("signup-message");
+					if (result !== "registered") {
+						msg.innerHTML = `<div class="notice error">${result === "missing" ? "This email isn’t registered. Please contact the admin team to register before signing up." : "You already have an account. Please log in."}</div>`;
+						return;
+					}
+					if (!checked) {
+						checked = true;
+						msg.innerHTML = "";
+						document.getElementById("details").classList.remove("hidden");
+						document
+							.querySelectorAll("#details input")
+							.forEach((x) => (x.disabled = false));
+						document.querySelector("#sf input[type=email]").readOnly = true;
+						document.getElementById("signup-button").textContent =
+							"Create account";
+						return;
+					}
+					const f = new FormData(e.target);
+					if (f.get("new-password") !== f.get("confirm-password")) {
+						msg.innerHTML =
+							'<div class="notice error">Passwords don’t match. Please try again.</div>';
+						return;
+					}
+					sa.innerHTML =
+						"<h2>You’re ready to log in.</h2><p>Your account has been set up successfully.</p><button class=\"primary\" onclick=\"login('Account setup complete. Please log in.');signup();area.scrollIntoView({behavior:'smooth',block:'center'})\">Back to login</button>";
+					login("Account setup complete. Please log in.");
+				};
+			}
+			function forgot() {
+				document.getElementById("left-label").textContent =
+					"03 · Forgot password";
+				area.innerHTML = `<h2>Forgot password?</h2><p>Enter your registered email to receive a verification code.</p><form id="recovery">${field("Email address", "email")}<button class="primary">Send verification code</button></form><div class="foot"><button class="link" onclick="login()">Back to login</button></div>`;
+				document.getElementById("recovery").onsubmit = (e) => {
+					e.preventDefault();
+					verify();
+				};
+			}
+			function verify(note = "") {
+				document.getElementById("left-label").textContent =
+					"04 · Verify email code";
+				area.innerHTML = `<h2>Enter verification code</h2><p>Use the code sent to your registered email.</p>${note ? `<div class="notice" role="status">${note}</div>` : ""}<form id="vf">${field("Verification code")}<p class="caption">Prototype only: enter 123456 to continue.</p><button class="primary">Verify code</button></form><div class="foot"><button class="link" onclick="verify('A new code has been sent. (Simulated)')">Resend code</button> · <button class="link" onclick="forgot()">Change email</button></div>`;
+				document.getElementById("vf").onsubmit = (e) => {
+					e.preventDefault();
+					new FormData(e.target).get("Verification code") === "123456"
+						? reset()
+						: verify(
+								"Incorrect or expired code. Try again or request a new code.",
+							);
+				};
+			}
+			function reset() {
+				document.getElementById("left-label").textContent =
+					"05 · Reset password";
+				area.innerHTML = `<h2>Set a new password</h2><form id="rf">${field("New password", "password", "new")}${field("Confirm password", "password", "confirm")}<div id="reset-message" role="status"></div><button class="primary">Reset password</button></form>`;
+				document.getElementById("rf").onsubmit = (e) => {
+					e.preventDefault();
+					const d = new FormData(e.target);
+					if (d.get("new") !== d.get("confirm")) {
+						document.getElementById("reset-message").innerHTML =
+							'<div class="notice error">Passwords don’t match.</div>';
+						return;
+					}
+					login("Password reset successfully. Please log in.");
+				};
+			}
+			document.getElementById("registration").onchange = signup;
+			login();
+			signup();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>EthOrg · Admin wireframes</title>
+		<style>
+			:root {
+				--bg: #f3f5f0;
+				--paper: #fcfdf9;
+				--ink: #253a31;
+				--muted: #6b786f;
+				--line: #dce3d9;
+				--green: #28654e;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font:
+					14px/1.5 "Avenir Next",
+					Avenir,
+					Helvetica,
+					sans-serif;
+				color: var(--ink);
+				background: var(--bg);
+			}
+			button,
+			input,
+			textarea,
+			select {
+				font: inherit;
+			}
+			.month-select {
+				padding: 9px 12px;
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				background: var(--paper);
+				color: var(--ink);
+				max-width: 190px;
+			}
+			.month-select:focus-visible {
+				outline: 2px solid var(--green);
+				outline-offset: 3px;
+			}
+			button,
+			a {
+				cursor: pointer;
+			}
+			a {
+				color: var(--green);
+			}
+			button {
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				padding: 8px 13px;
+				color: var(--ink);
+			}
+			button:hover {
+				background: #e9eee5;
+			}
+			button:focus-visible,
+			input:focus,
+			textarea:focus {
+				outline: 2px solid var(--green);
+				outline-offset: 3px;
+			}
+			button.primary {
+				background: var(--green);
+				color: #fafcf7;
+				border-color: var(--green);
+			}
+			.review {
+				display: flex;
+				justify-content: space-between;
+				padding: 12px 24px;
+				border-bottom: 1px solid var(--line);
+				gap: 10px;
+				align-items: center;
+				background: #e9eee5;
+				font-size: 12px;
+			}
+			.review a {
+				margin-right: 16px;
+			}
+			.shell {
+				display: grid;
+				grid-template-columns: 200px minmax(0, 1fr);
+				min-height: 780px;
+			}
+			.sidebar {
+				background: var(--paper);
+				border-right: 1px solid var(--line);
+				padding: 30px 18px;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.brand {
+				font-size: 22px;
+				font-weight: 750;
+				letter-spacing: -0.8px;
+				margin: 0 12px 32px;
+			}
+			.brand span {
+				display: inline-grid;
+				place-items: center;
+				background: var(--green);
+				color: #f8fcf4;
+				border-radius: 5px;
+				width: 28px;
+				height: 28px;
+				font-size: 16px;
+				margin-right: 8px;
+			}
+			.sidebar button {
+				text-align: left;
+				background: transparent;
+				border: 0;
+				padding: 12px;
+			}
+			.sidebar button.active {
+				background: #e9eee5;
+				font-weight: 650;
+				color: var(--green);
+			}
+			.admin {
+				margin-top: auto;
+				padding: 24px 12px 0;
+				font-size: 12px;
+				color: var(--muted);
+			}
+			main {
+				padding: 32px clamp(20px, 3vw, 48px);
+				min-width: 0;
+			}
+			.top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 12px;
+				margin-bottom: 24px;
+			}
+			h1 {
+				font-size: 28px;
+				letter-spacing: -0.8px;
+				margin: 0;
+			}
+			h2 {
+				font-size: 18px;
+				margin: 0;
+			}
+			h3 {
+				font-size: 15px;
+				margin: 0;
+			}
+			p {
+				color: var(--muted);
+				margin: 5px 0;
+			}
+			.muted,
+			small {
+				color: var(--muted);
+			}
+			.months {
+				display: flex;
+				gap: 8px;
+				overflow: auto;
+				padding: 3px 3px 14px;
+				margin-bottom: 22px;
+				align-items: center;
+			}
+			.months strong {
+				font-size: 13px;
+				margin-right: 16px;
+			}
+			.months button {
+				white-space: nowrap;
+				border-color: transparent;
+				background: none;
+			}
+			.months button.active {
+				border-color: var(--green);
+				background: var(--paper);
+				color: var(--green);
+				font-weight: 650;
+			}
+			.tag {
+				display: inline-block;
+				border-radius: 5px;
+				background: #e6ece2;
+				padding: 1px 7px;
+				margin-left: 7px;
+				font-size: 11px;
+				font-weight: 650;
+			}
+			.months .muted {
+				font-size: 11px;
+				white-space: nowrap;
+				margin-left: auto;
+			}
+			.stats {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				border-block: 1px solid var(--line);
+				margin-bottom: 32px;
+				padding: 20px 0;
+				gap: 16px;
+			}
+			.stat {
+				border-right: 1px solid var(--line);
+				padding-left: 18px;
+			}
+			.stat:first-child {
+				padding-left: 0;
+			}
+			.stat:last-child {
+				border: 0;
+			}
+			.stat span {
+				font-size: 12px;
+				color: var(--muted);
+			}
+			.stat b {
+				display: block;
+				font-size: 27px;
+				line-height: 1.4;
+				font-weight: 650;
+			}
+			.sectionhead {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 14px;
+			}
+			.panel {
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.tablewrap {
+				overflow: auto;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				text-align: left;
+				white-space: nowrap;
+			}
+			th {
+				font-size: 11px;
+				font-weight: 600;
+				color: var(--muted);
+				background: #f4f6ef;
+				padding: 12px 18px;
+			}
+			td {
+				padding: 15px 18px;
+				border-top: 1px solid var(--line);
+				font-size: 13px;
+			}
+			.textbutton {
+				border: 0;
+				background: none;
+				padding: 0;
+				color: var(--green);
+				text-align: left;
+				font-weight: 600;
+			}
+			.status {
+				display: inline-block;
+				border-radius: 4px;
+				padding: 3px 8px;
+				background: #edf0e9;
+				font-size: 11px;
+				white-space: nowrap;
+			}
+			.status.pending {
+				background: #f5edda;
+				color: #795d24;
+			}
+			.status.follow {
+				background: #e9edf4;
+				color: #425e7b;
+			}
+			.status.approved {
+				background: #e3eee3;
+				color: #2c6546;
+			}
+			.status.rejected {
+				background: #f3e7e2;
+				color: #884e38;
+			}
+			.split {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 360px;
+				gap: 22px;
+				align-items: start;
+			}
+			.split > * {
+				min-width: 0;
+			}
+			.tabs {
+				overflow: auto;
+			}
+			.tabs button {
+				white-space: nowrap;
+			}
+			.detail {
+				border-bottom: 1px solid var(--line);
+				padding-bottom: 22px;
+				margin-bottom: 22px;
+				display: flex;
+				gap: 30px;
+				flex-wrap: wrap;
+			}
+			.detail span {
+				font-size: 11px;
+				color: var(--muted);
+				display: block;
+			}
+			.detail b {
+				font-size: 13px;
+				font-weight: 500;
+			}
+			.tabs {
+				display: flex;
+				gap: 22px;
+				margin: 24px 0 16px;
+				border-bottom: 1px solid var(--line);
+			}
+			.tabs button {
+				border: 0;
+				border-radius: 0;
+				padding: 10px 0;
+				background: none;
+				color: var(--muted);
+			}
+			.tabs button.active {
+				border-bottom: 2px solid var(--green);
+				color: var(--green);
+			}
+			.request {
+				padding: 16px 18px;
+				border-bottom: 1px solid var(--line);
+				cursor: pointer;
+			}
+			.request:last-child {
+				border: 0;
+			}
+			.request.selected {
+				background: #eef3e9;
+			}
+			.request-top {
+				display: flex;
+				justify-content: space-between;
+				gap: 10px;
+				margin-bottom: 6px;
+			}
+			.request p {
+				font-size: 12px;
+			}
+			.thread {
+				padding: 22px;
+			}
+			.thread-head {
+				border-bottom: 1px solid var(--line);
+				padding-bottom: 16px;
+				margin-bottom: 16px;
+			}
+			.message {
+				border-left: 2px solid var(--line);
+				padding-left: 14px;
+				margin: 20px 0;
+			}
+			.message b {
+				font-size: 12px;
+			}
+			.message p {
+				font-size: 13px;
+				color: var(--ink);
+			}
+			.message time {
+				font-size: 10px;
+				color: var(--muted);
+				display: block;
+			}
+			.attachment {
+				border: 1px solid var(--line);
+				padding: 7px 10px;
+				background: #f5f7f0;
+				font-size: 12px;
+				border-radius: 4px;
+				display: inline-block;
+				margin-top: 6px;
+			}
+			.change {
+				padding: 12px;
+				background: #f0f3eb;
+				font-size: 12px;
+				margin-top: 16px;
+			}
+			.change div {
+				display: flex;
+				justify-content: space-between;
+				margin: 4px 0;
+			}
+			.strike {
+				text-decoration: line-through;
+				color: var(--muted);
+			}
+			textarea {
+				resize: vertical;
+				width: 100%;
+				border: 1px solid var(--line);
+				background: var(--paper);
+				border-radius: 5px;
+				padding: 10px;
+				min-height: 75px;
+				margin: 8px 0;
+			}
+			label {
+				font-size: 12px;
+				display: block;
+			}
+			.actions {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+				margin-top: 12px;
+			}
+			.actions button {
+				font-size: 12px;
+			}
+			.note {
+				font-size: 11px;
+				color: var(--muted);
+				margin-top: 12px;
+			}
+			.history {
+				margin-top: 18px;
+				border-top: 1px solid var(--line);
+				padding-top: 15px;
+			}
+			.history summary {
+				cursor: pointer;
+				font-size: 12px;
+			}
+			.history li {
+				margin: 10px 0;
+				font-size: 12px;
+			}
+			.back {
+				font-size: 12px;
+				margin-bottom: 15px;
+			}
+			.flow {
+				margin: 30px 24px;
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				padding: 24px;
+				overflow: auto;
+			}
+			.flow svg {
+				min-width: 960px;
+				width: 100%;
+				height: auto;
+			}
+			.flow rect {
+				fill: #f5f7ef;
+				stroke: #becdbd;
+			}
+			.flow path {
+				fill: none;
+				stroke: #859b89;
+				stroke-width: 1.5;
+				marker-end: url(#arrow);
+			}
+			.flow text {
+				font:
+					14px "Avenir Next",
+					Helvetica,
+					sans-serif;
+				fill: var(--ink);
+			}
+			.flow .small {
+				font-size: 11px;
+				fill: var(--muted);
+			}
+			.hidden {
+				display: none !important;
+			}
+			.toast {
+				padding: 10px 14px;
+				background: #e3eee3;
+				border-radius: 5px;
+				margin-bottom: 18px;
+				font-size: 13px;
+			}
+			.empty {
+				padding: 24px;
+				color: var(--muted);
+			}
+			@media (max-width: 1100px) {
+				.split {
+					grid-template-columns: 1fr;
+				}
+				.thread {
+					max-width: none;
+				}
+			}
+			@media (max-width: 700px) {
+				.shell {
+					grid-template-columns: 1fr;
+				}
+				.sidebar {
+					padding: 12px 16px;
+					flex-direction: row;
+					align-items: center;
+					border-right: 0;
+					border-bottom: 1px solid var(--line);
+					gap: 4px;
+				}
+				.brand {
+					font-size: 18px;
+					margin: 0 auto 0 0;
+				}
+				.brand span {
+					display: none;
+				}
+				.sidebar button {
+					padding: 8px;
+				}
+				.admin {
+					display: none;
+				}
+				.review {
+					padding: 12px 16px;
+					flex-wrap: wrap;
+				}
+				main {
+					padding: 24px 16px;
+				}
+				.stats {
+					grid-template-columns: 1fr 1fr;
+					gap: 20px;
+				}
+				.stat:nth-child(3) {
+					padding-left: 0;
+				}
+				.stat:nth-child(2) {
+					border: 0;
+				}
+				.months .muted {
+					display: none;
+				}
+				.detail {
+					gap: 16px;
+				}
+				.top {
+					align-items: flex-start;
+				}
+				h1 {
+					font-size: 25px;
+				}
+				.flow {
+					margin: 20px 16px;
+				}
+				.sectionhead {
+					flex-wrap: wrap;
+				}
+			}
+			@media print {
+				.review button,
+				.sidebar,
+				.actions,
+				textarea,
+				.note {
+					display: none;
+				}
+				.shell {
+					display: block;
+				}
+				main {
+					padding: 10px;
+				}
+				.flow {
+					break-before: page;
+					overflow: visible;
+				}
+				.flow svg {
+					min-width: 0;
+				}
+				.split {
+					grid-template-columns: 1fr;
+				}
+				body {
+					background: white;
+				}
+			}
+			.client-search {
+				margin: 0 0 20px;
+			}
+			.client-search input {
+				width: min(100%, 420px);
+				padding: 11px 14px;
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				background: var(--paper);
+				color: var(--ink);
+			}
+			.registration {
+				padding: 22px;
+				margin-bottom: 24px;
+			}
+			.registration form {
+				max-width: 440px;
+			}
+			.registration input,
+			.registration select {
+				width: 100%;
+				padding: 11px;
+				margin: 7px 0 18px;
+				border: 1px solid var(--line);
+				border-radius: 5px;
+				background: var(--paper);
+				color: var(--ink);
+			}
+			.register-contact {
+				font-size: 12px;
+				color: var(--muted);
+				margin-bottom: 16px;
+			}
+			.registration #register-error {
+				color: #884e38;
+				font-size: 12px;
+				margin: 0 0 12px;
+			}
+		.monthly-history>h2{margin:28px 0 16px}.month-section{border:1px solid var(--line);border-radius:7px;background:var(--paper);margin-bottom:12px}.month-section>summary{cursor:pointer;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.month-section>summary:before{content:"+";font-size:18px;color:var(--green)}.month-section[open]>summary:before{content:"−"}.month-section>summary>span:first-of-type{margin-right:auto}.month-section>summary .muted{font-size:12px;font-weight:400}.month-content{padding:0 18px 22px}.month-content .stats{margin-bottom:16px}.month-section>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}@media(max-width:700px){.month-content{padding:0 12px 16px}.month-section>summary{padding:14px}}</style>
+	</head>
+	<body>
+		<div class="review">
+			<div>
+				<a href="/">Login & signup</a><b>Admin wireframes</b> · Demo data
+			</div>
+			<div>
+				<button
+					onclick="
+						document
+							.getElementById('flow')
+							.scrollIntoView({ behavior: 'smooth' })
+					"
+				>
+					Flow diagram
+				</button>
+				<button onclick="location.reload()">Reset demo</button>
+				<button onclick="window.print()">Print / Save PDF</button>
+			</div>
+		</div>
+		<div class="shell">
+			<aside class="sidebar">
+				<div class="brand"><span>E</span>EthOrg</div>
+				<button id="dashboard-nav" onclick="navigate('dashboard')">
+					Dashboard</button
+				><button id="manage-nav" onclick="navigate('manage')">
+					Manage clients
+				</button>
+				<div class="admin">Alex Morgan<br />Administrator</div>
+			</aside>
+			<main id="app"></main>
+		</div>
+		<section class="flow" id="flow">
+			<h2>Admin workflow</h2>
+			<svg
+				viewBox="0 0 1200 570"
+				role="img"
+				aria-label="Admin dashboard to client page, monthly request thread and billing update flow"
+			>
+				<defs>
+					<marker
+						id="arrow"
+						markerWidth="8"
+						markerHeight="8"
+						refX="7"
+						refY="4"
+						orient="auto"
+					>
+						<polygon points="0 0,8 4,0 8" fill="#859b89" />
+					</marker>
+				</defs>
+				<rect x="20" y="30" width="210" height="65" rx="6" />
+				<text x="38" y="57">06 · Admin dashboard</text>
+				<text x="38" y="77" class="small">
+					Billing month · Clients · Requests
+				</text>
+				<rect x="20" y="160" width="210" height="60" rx="6" />
+				<text x="38" y="185">Manage clients</text>
+				<text x="38" y="204" class="small">
+					Search client/contact · Open client
+				</text>
+				<rect x="340" y="30" width="235" height="65" rx="6" />
+				<text x="358" y="57">07 · Client page</text>
+				<text x="358" y="77" class="small">
+					Details · Collapsible months + counts
+				</text>
+				<path d="M230 60 H340" />
+				<text x="245" y="48" class="small">Open client</text>
+				<path d="M230 188 H280 V78 H340" />
+				<rect x="700" y="30" width="270" height="65" rx="6" />
+				<text x="718" y="55">Register existing client</text>
+				<text x="718" y="77" class="small">
+					Select client → Link email → Pending signup
+				</text>
+				<path d="M230 210 H300 V130 H835 V95" />
+				<rect x="340" y="160" width="235" height="65" rx="6" />
+				<text x="358" y="185">Monthly billing + history</text>
+				<text x="358" y="207" class="small">
+					Current line items · Request threads
+				</text>
+				<path d="M455 95 V160" />
+				<text x="468" y="135" class="small">Expand billing month</text>
+				<rect x="700" y="160" width="270" height="65" rx="6" />
+				<text x="718" y="185">08 · Request thread</text>
+				<text x="718" y="207" class="small">
+					Correction / Missing item · Documents
+				</text>
+				<path d="M575 190 H700" />
+				<text x="588" y="178" class="small">Open request</text>
+				<rect x="400" y="310" width="230" height="70" rx="6" />
+				<text x="418" y="338">Approve</text>
+				<text x="418" y="360" class="small">
+					Update line item / Add missing item
+				</text>
+				<rect x="700" y="310" width="230" height="70" rx="6" />
+				<text x="718" y="338">Reject</text>
+				<text x="718" y="360" class="small">Billing stays unchanged</text>
+				<rect x="970" y="310" width="210" height="70" rx="6" />
+				<text x="988" y="338">Follow-up needed</text>
+				<text x="988" y="360" class="small">
+					Keep open · Continue conversation
+				</text>
+				<path d="M800 225 V270 H515 V310" />
+				<path d="M815 225 V310" />
+				<path d="M850 225 V270 H1075 V310" />
+				<rect x="400" y="455" width="530" height="75" rx="6" />
+				<text x="418" y="484">Monthly audit history</text>
+				<text x="418" y="505" class="small">
+					Original + approved values · Actor · Time · Decision · Messages ·
+					Documents
+				</text>
+				<path d="M515 380 V455" />
+				<path d="M815 380 V455" />
+				<path d="M1075 380 V494 H930" />
+				<path d="M1180 345 H1190 V190 H970" style="stroke-dasharray: 5 4" />
+				<text x="990" y="254" class="small">Reply → Review again</text>
+				<text x="20" y="490" class="small">
+					Month = billing month, not submission month.
+				</text>
+				<text x="20" y="511" class="small">
+					Managed tag = approved + rejected corrections.
+				</text>
+				<text x="20" y="532" class="small">
+					Pending and follow-up remain unresolved.
+				</text>
+			</svg>
+		</section>
+		<script>
+			const clients = [
+				{
+					id: 1,
+					name: "Cedar Grove Care",
+					contact: "Jamie Ellis",
+					email: "jamie@example.com",
+					phone: "(555) 010-0142",
+				},
+				{
+					id: 2,
+					name: "Willow House",
+					contact: "Taylor Reed",
+					email: "taylor@example.com",
+					phone: "(555) 010-0181",
+				},
+				{
+					id: 3,
+					name: "Oakridge Services",
+					contact: "Jordan Lee",
+					email: "",
+					phone: "(555) 010-0196",
+				},
+			];
+			let requests = [
+				{
+					id: "REQ-104",
+					client: 1,
+					month: "Nov",
+					type: "Correction",
+					title: "Units billed incorrectly",
+					status: "Pending",
+					line: "BL-102",
+					before: 8,
+					after: 10,
+					rate: 125,
+					text: "The November 12 service was 10 units. The statement shows 8. Please correct the billed units.",
+					submitted: "Dec 02, 2026 · 9:14 AM",
+					doc: "service-record.pdf",
+					events: [],
+				},
+				{
+					id: "REQ-103",
+					client: 1,
+					month: "Nov",
+					type: "Missing item",
+					title: "November 18 service missing",
+					status: "Follow-up needed",
+					line: "BL-103",
+					before: 0,
+					after: 4,
+					rate: 125,
+					text: "The November 18 service is missing from this statement. Please add 4 units.",
+					submitted: "Dec 01, 2026 · 2:30 PM",
+					doc: null,
+					events: [
+						{
+							actor: "Alex Morgan · Admin",
+							text: "Please provide the signed service record.",
+							date: "Dec 02, 2026 · 10:00 AM",
+						},
+					],
+				},
+				{
+					id: "REQ-102",
+					client: 1,
+					month: "Nov",
+					type: "Correction",
+					title: "Rate correction",
+					status: "Approved",
+					line: "BL-101",
+					before: 115,
+					after: 125,
+					rate: 125,
+					text: "Please review the rate on the November 5 service.",
+					submitted: "Nov 25, 2026 · 11:00 AM",
+					doc: "rate-confirmation.pdf",
+					events: [
+						{
+							actor: "Alex Morgan · Admin",
+							text: "Approved. Rate updated from $115 to $125; original values retained.",
+							date: "Nov 26, 2026 · 10:00 AM",
+						},
+					],
+				},
+				{
+					id: "REQ-101",
+					client: 2,
+					month: "Nov",
+					type: "Correction",
+					title: "Review service dates",
+					status: "Pending",
+					line: "BL-201",
+					before: 6,
+					after: 7,
+					rate: 125,
+					text: "Please review the number of service units for this billing period.",
+					submitted: "Dec 03, 2026 · 8:00 AM",
+					doc: null,
+					events: [],
+				},
+				{
+					id: "REQ-099",
+					client: 1,
+					month: "Oct",
+					type: "Correction",
+					title: "October unit adjustment",
+					status: "Approved",
+					line: "BL-090",
+					before: 6,
+					after: 8,
+					rate: 125,
+					text: "Please adjust the October units from 6 to 8.",
+					submitted: "Nov 03, 2026 · 9:00 AM",
+					doc: null,
+					events: [
+						{
+							actor: "Alex Morgan · Admin",
+							text: "Approved. Units changed from 6 to 8.",
+							date: "Nov 04, 2026 · 11:00 AM",
+						},
+					],
+				},
+				{
+					id: "REQ-098",
+					client: 1,
+					month: "Oct",
+					type: "Correction",
+					title: "Duplicate charge review",
+					status: "Rejected",
+					line: "BL-091",
+					before: 8,
+					after: 0,
+					rate: 125,
+					text: "This charge may be duplicated.",
+					submitted: "Nov 02, 2026 · 1:00 PM",
+					doc: null,
+					events: [
+						{
+							actor: "Alex Morgan · Admin",
+							text: "Rejected. Separate service dates verified; no billing changes.",
+							date: "Nov 04, 2026 · 12:00 PM",
+						},
+					],
+				},
+				{
+					id: "REQ-095",
+					client: 3,
+					month: "Sep",
+					type: "Correction",
+					title: "September rate review",
+					status: "Approved",
+					line: "BL-080",
+					before: 110,
+					after: 125,
+					rate: 125,
+					text: "Please review the September rate.",
+					submitted: "Oct 01, 2026 · 9:00 AM",
+					doc: null,
+					events: [
+						{
+							actor: "Alex Morgan · Admin",
+							text: "Approved rate adjustment.",
+							date: "Oct 02, 2026 · 10:00 AM",
+						},
+					],
+				},
+			];
+			clients.forEach(
+				(c) => (c.accountStatus = c.email ? "Active" : "Not registered"),
+			);
+			let clientSearch = "";
+let expandedMonth = null;
+			let page = "dashboard",
+				month = "Nov",
+				clientId = 1,
+				selected = "REQ-104",
+				tab = "requests",
+				notice = "";
+			const $ = (id) => document.getElementById(id),
+				esc = (s) =>
+					String(s).replace(
+						/[&<>"']/g,
+						(c) =>
+							({
+								"&": "&amp;",
+								"<": "&lt;",
+								">": "&gt;",
+								'"': "&quot;",
+								"'": "&#39;",
+							})[c],
+					),
+				money = (n) =>
+					new Intl.NumberFormat("en-US", {
+						style: "currency",
+						currency: "USD",
+						maximumFractionDigits: 0,
+					}).format(n),
+				resolved = (r) => ["Approved", "Rejected"].includes(r.status),
+				list = (cid = null, m = month) =>
+					requests.filter((r) => r.month === m && (!cid || r.client === cid)),
+				managed = (cid, m) =>
+					list(cid, m).filter((r) => r.type === "Correction" && resolved(r))
+						.length,
+				status = (s) =>
+					`<span class="status ${s === "Follow-up needed" ? "follow" : s.toLowerCase()}">${s}</span>`;
+			function months(cid = null) {
+				return `<div class="months" aria-label="Billing month"><strong>2026</strong>${["Sep", "Oct", "Nov", "Dec"].map((m) => `<button class="${m === month ? "active" : ""}" aria-pressed="${m === month}" onclick="chooseMonth('${m}')">${m}<span class="tag" title="Resolved corrections" aria-label="${managed(cid, m)} corrections managed">${managed(cid, m)}</span></button>`).join("")}<span class="muted">Tags: corrections managed</span></div>`;
+			}
+			function chooseMonth(m) {
+				month = m;
+				selected = list(page === "client" ? clientId : null)[0]?.id;
+				notice = "";
+				render();
+			}
+			function navigate(p, id = clientId) {
+expandedMonth = null;
+				page = p;
+				clientId = id;
+				selected = list(id)[0]?.id;
+				notice = "";
+				render();
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			}
+			function openRequest(id) {
+				const r = requests.find((x) => x.id === id);
+				page = "client";
+				clientId = r.client;
+				month = r.month;
+expandedMonth = r.month;
+				selected = id;
+				tab = "requests";
+				notice = "";
+				render();
+			}
+			function stats(cid = null) {
+				const rows = list(cid);
+				return `<div class="stats">${[
+					[
+						cid ? "Requests" : "Total clients",
+						cid ? rows.length : clients.length,
+					],
+					["Pending", rows.filter((r) => r.status === "Pending").length],
+					[
+						"Follow-up needed",
+						rows.filter((r) => r.status === "Follow-up needed").length,
+					],
+					["Corrections managed", managed(cid, month)],
+				]
+					.map(
+						([l, v]) => `<div class="stat"><span>${l}</span><b>${v}</b></div>`,
+					)
+					.join("")}</div>`;
+			}
+			function render() {
+				$("dashboard-nav").classList.toggle("active", page === "dashboard");
+				$("manage-nav").classList.toggle("active", page === "manage");
+				const c = clients.find((x) => x.id === clientId);
+				$("app").innerHTML =
+					page === "client"
+						? clientPage(c)
+						: page === "manage"
+							? manage()
+							: dashboard();
+				if (notice) {
+					const n = document.createElement("div");
+					n.className = "toast";
+					n.setAttribute("role", "status");
+					n.textContent = notice;
+					$("app").prepend(n);
+				}
+			}
+			function clientTable() {
+				const visibleClients =
+					page === "dashboard"
+						? clients.filter((c) =>
+								list(c.id).some((r) => !resolved(r) || r.type === "Correction"),
+							)
+						: clients;
+				return `<div class="panel tablewrap"><table><thead><tr><th>Client</th><th>Contact</th><th>Pending</th><th>Follow-up</th><th>Corrections managed</th><th></th></tr></thead><tbody>${visibleClients.map((c) => `<tr><td><button class="textbutton" onclick="navigate('client',${c.id})">${esc(c.name)}</button></td><td>${esc(c.contact)}</td><td>${list(c.id).filter((r) => r.status === "Pending").length}</td><td>${list(c.id).filter((r) => r.status === "Follow-up needed").length}</td><td>${managed(c.id, month)}</td><td><button onclick="navigate('client',${c.id})" aria-label="Open ${esc(c.name)}">Open →</button></td></tr>`).join("") || '<tr><td colspan="6">No clients with requests or corrections for this billing month.</td></tr>'}</tbody></table></div>`;
+			}
+			function dashboard() {
+				const unresolved = list().filter((r) => !resolved(r));
+				return `<div class="top"><h1>Dashboard</h1><select class="month-select" aria-label="Billing month" onchange="chooseMonth(this.value)">${["Sep", "Oct", "Nov", "Dec"].map((m) => `<option value="${m}" ${m === month ? "selected" : ""}>${m} 2026 · ${managed(null, m)} managed</option>`).join("")}</select></div>${stats()}<div class="sectionhead"><h2>Clients</h2><button onclick="navigate('manage')">Manage clients</button></div>${clientTable()}<div class="sectionhead" style="margin-top:30px"><h2>Requests to review <span class="tag">${unresolved.length}</span></h2><span class="muted">${month} billing</span></div><div class="panel">${unresolved.length ? unresolved.map((r) => `<div class="request"><div class="request-top"><button class="textbutton" onclick="openRequest('${r.id}')">${esc(r.title)} →</button>${status(r.status)}</div><p>${esc(clients.find((c) => c.id === r.client).name)} · ${r.id} · ${r.type}</p></div>`).join("") : '<div class="empty">No requests to review for this billing month.</div>'}</div>`;
+			}
+			function manageRows() {
+				const query = clientSearch.trim().toLowerCase();
+				const matches = clients.filter((c) =>
+					(c.name + " " + c.contact).toLowerCase().includes(query),
+				);
+				return (
+					matches
+						.map((c) => {
+							const rows = requests.filter((r) => r.client === c.id);
+							return `<tr><td><button class="textbutton" onclick="navigate('client',${c.id})">${esc(c.name)}</button></td><td>${esc(c.contact)}${c.email ? '<small style="display:block">' + esc(c.email) + "</small>" : ""}</td><td><span class="status">${esc(c.accountStatus)}</span></td><td>${rows.filter((r) => r.status === "Pending").length} / ${rows.filter((r) => r.status === "Follow-up needed").length}</td></tr>`;
+						})
+						.join("") || '<tr><td colspan="4">No matching clients.</td></tr>'
+				);
+			}
+			function searchClients(value) {
+				clientSearch = value;
+				$("manage-rows").innerHTML = manageRows();
+			}
+			function manage() {
+				return `<div class="top"><h1>Manage clients</h1><button onclick="openRegistration()">Register client</button></div><section class="panel hidden registration" id="registration-panel" aria-labelledby="register-heading"><form id="register-form" onsubmit="event.preventDefault();registerClient()"><div class="sectionhead"><h2 id="register-heading">Register client</h2><button type="button" onclick="closeRegistration()">Cancel</button></div><label for="register-client">Existing client</label><select id="register-client" required onchange="registrationContact()"><option value="">Select client</option>${clients
+					.filter((c) => c.accountStatus === "Not registered")
+					.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`)
+					.join(
+						"",
+					)}</select><div class="register-contact" id="register-contact"></div><label for="register-email">Login email</label><input id="register-email" type="email" required autocomplete="email" placeholder="name@company.com"><p id="register-error" role="alert"></p><button type="submit" class="primary">Save registration</button></form></section><div class="client-search"><input type="search" aria-label="Search clients by client or contact" placeholder="Search client or contact" value="${esc(clientSearch)}" oninput="searchClients(this.value)"></div><div class="panel tablewrap"><table><thead><tr><th>Client</th><th>Contact</th><th>Status</th><th>Pending / Follow-ups</th></tr></thead><tbody id="manage-rows">${manageRows()}</tbody></table></div>`;
+			}
+			function openRegistration() {
+				$("registration-panel").classList.remove("hidden");
+				$("register-client").focus();
+			}
+			function closeRegistration() {
+				$("register-form").reset();
+				$("register-contact").textContent = "";
+				$("register-error").textContent = "";
+				$("registration-panel").classList.add("hidden");
+			}
+			function registrationContact() {
+				const c = clients.find(
+					(c) => c.id === Number($("register-client").value),
+				);
+				$("register-contact").textContent = c
+					? c.contact + " · " + c.phone
+					: "";
+			}
+			function registerClient() {
+				const c = clients.find(
+					(c) => c.id === Number($("register-client").value),
+				);
+				const email = $("register-email").value.trim().toLowerCase();
+				if (!c || c.accountStatus !== "Not registered") {
+					$("register-error").textContent =
+						"Select an unregistered existing client.";
+					return;
+				}
+				if (
+					clients.some((x) => x.id !== c.id && x.email.toLowerCase() === email)
+				) {
+					$("register-error").textContent =
+						"This email is already linked to another client.";
+					return;
+				}
+				c.email = email;
+				c.accountStatus = "Pending signup";
+				notice =
+					"Registration saved. The client can now sign up with this email.";
+				render();
+			}
+
+			function toggleClientMonth(m){if(expandedMonth===m){expandedMonth=null;}else{expandedMonth=m;month=m;selected=list(clientId,m)[0]?.id;tab='requests';}notice='';render();document.querySelector('[data-month="'+m+'"] summary').focus();}
+function monthlyContent(){return `${stats(clientId)}<div class="split"><div><div class="tabs"><button class="${tab === "requests" ? "active" : ""}" onclick="tab='requests';render()">Requests & conversations <span class="tag">${list(clientId).length}</span></button><button class="${tab === "billing" ? "active" : ""}" onclick="tab='billing';render()">Billed line items</button></div>${tab === "billing" ? billing() : requestList()}</div><aside class="panel thread" id="thread">${thread()}</aside></div>`;}
+function clientPage(c){return `<button class="textbutton back" onclick="navigate('dashboard')">← Dashboard</button><div class="top"><h1>${esc(c.name)}</h1><span class="muted">07 · Client</span></div><div class="detail"><div><span>Contact</span><b>${esc(c.contact)}</b></div><div><span>Email</span><b>${esc(c.email || "—")}</b></div><div><span>Mobile</span><b>${esc(c.phone)}</b></div><div><span>Account</span><b>${esc(c.accountStatus)}</b></div></div><section class="monthly-history" aria-label="Monthly history"><h2>Monthly history</h2>${['Dec','Nov','Oct','Sep'].map(m=>`<details class="month-section" data-month="${m}" ${expandedMonth===m?'open':''}><summary onclick="event.preventDefault();toggleClientMonth('${m}')"><span>${m} 2026 <span class="tag" title="Corrections managed" aria-label="${managed(c.id,m)} corrections managed">${managed(c.id,m)}</span></span><span class="muted">${list(c.id,m).length} requests</span></summary>${expandedMonth===m?'<div class="month-content">'+monthlyContent()+'</div>':''}</details>`).join('')}</section>`;}
+function requestList() {
+				const rows = list(clientId);
+				return `<div class="panel">${rows.length ? rows.map((r) => `<div class="request ${r.id === selected ? "selected" : ""}"><div class="request-top"><button class="textbutton" onclick="selected='${r.id}';render()">${esc(r.title)}</button>${status(r.status)}</div><p>${r.id} · ${r.type} · ${r.line}</p><p>${r.submitted}${r.doc ? " · 1 document" : ""}</p></div>`).join("") : '<div class="empty">No request threads for this billing month.</div>'}</div>`;
+			}
+			function billing() {
+				const rows = list(clientId);
+				const lines = rows.filter(
+					(r) => r.type !== "Missing item" || r.status === "Approved",
+				);
+				return `<div class="panel tablewrap"><table><thead><tr><th>Line item</th><th>Units / Rate</th><th>Current amount</th><th>History</th></tr></thead><tbody>${
+					lines
+						.map((r) => {
+							const rateChange = r.title.toLowerCase().includes("rate"),
+								value = r.status === "Approved" ? r.after : r.before;
+							return `<tr><td>${r.line}</td><td>${rateChange ? money(value) + " / unit" : value + " units × " + money(r.rate)}</td><td>${money(rateChange ? value * 8 : value * r.rate)}</td><td><button class="textbutton" onclick="selected='${r.id}';render()">${r.id} →</button></td></tr>`;
+						})
+						.join("") ||
+					'<tr><td colspan="4">No billed line items in this demo month.</td></tr>'
+				}</tbody></table></div>`;
+			}
+			function thread() {
+				const r = list(clientId).find((x) => x.id === selected);
+				if (!r)
+					return "<h2>Request history</h2><p>Select a request when one is available.</p>";
+				const unit = r.title.toLowerCase().includes("rate") ? "Rate" : "Units",
+					fmt = (n) => (unit === "Rate" ? money(n) : n);
+				return `<div class="thread-head"><div class="request-top"><span class="muted">08 · ${r.id}</span>${status(r.status)}</div><h2>${esc(r.title)}</h2><p>${month} 2026 · ${r.type} · ${r.line}</p></div><div class="message"><b>${esc(clients.find((c) => c.id === r.client).contact)} · Client</b><time>${r.submitted}</time><p>${esc(r.text)}</p>${r.doc ? `<button class="attachment" onclick="attachment()">↳ ${esc(r.doc)}</button>` : ""}</div><div class="change"><div><b>${r.type === "Missing item" ? "New line item" : unit + " change"}</b><span>${r.status === "Approved" ? "Applied" : "Requested"}</span></div><div><span>Original</span><span>${r.type === "Missing item" ? "Not billed" : fmt(r.before)}</span></div><div><span>${r.status === "Approved" ? "Approved value" : "Requested value"}</span><b>${fmt(r.after)}</b></div></div>${r.events.map((e) => `<div class="message"><b>${esc(e.actor)}</b><time>${esc(e.date)}</time><p>${esc(e.text)}</p></div>`).join("")}${!resolved(r) ? `<form onsubmit="event.preventDefault();reply()"><label for="reply">Reply or decision note</label><textarea id="reply" placeholder="Write a message…"></textarea><label>Supporting document (optional)<input id="document" type="file" style="display:block;width:100%;font-size:11px;margin-top:8px"></label><button type="submit">Send reply</button><div class="actions"><button type="button" class="primary" onclick="decide('Approved')">Approve</button><button type="button" onclick="decide('Rejected')">Reject</button><button type="button" onclick="decide('Follow-up needed')">Follow-up needed</button></div></form>` : ""}<details class="history" ${resolved(r) ? "open" : ""}><summary>Audit history</summary><ul><li>Request received · ${r.submitted}</li><li>Original ${unit.toLowerCase()}: ${r.type === "Missing item" ? "Not billed" : fmt(r.before)}</li>${r.events.map((e) => `<li>${esc(e.date)} · ${esc(e.actor)}<br>${esc(e.text)}</li>`).join("")}<li>Current status: ${r.status}</li></ul></details><p class="note">Demo actions reset when the page reloads.</p>`;
+			}
+			function timestamp() {
+				return (
+					new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) +
+					" · CT"
+				);
+			}
+			function reply() {
+				const input = $("reply"),
+					file = $("document").files[0];
+				if (!input.value.trim() && !file) {
+					input.focus();
+					return;
+				}
+				const r = requests.find((x) => x.id === selected);
+				r.events.push({
+					actor: "Alex Morgan · Admin",
+					date: timestamp(),
+					text:
+						input.value.trim() + (file ? " · Attachment: " + file.name : ""),
+				});
+				notice = "Reply added to the monthly thread.";
+				render();
+			}
+			function decide(state) {
+				const r = requests.find((x) => x.id === selected);
+				if (resolved(r)) return;
+				const note = $("reply").value.trim(),
+					file = $("document").files[0];
+				r.status = state;
+				r.events.push({
+					actor: "Alex Morgan · Admin",
+					date: timestamp(),
+					text:
+						state +
+						". " +
+						(state === "Approved"
+							? r.type === "Missing item"
+								? "Missing billed line item added. "
+								: "Billed values updated; original values preserved. "
+							: state === "Rejected"
+								? "Billing unchanged. "
+								: "Awaiting further information. ") +
+						note +
+						(file ? " · Attachment: " + file.name : ""),
+				});
+				notice =
+					state === "Approved"
+						? "Approved. Billing and history updated."
+						: state === "Rejected"
+							? "Rejected. Decision saved; billing unchanged."
+							: "Follow-up requested. Thread remains open.";
+				render();
+			}
+			function attachment() {
+				notice =
+					"Demo attachment preview: service record supporting this request. No real client documents are included.";
+				render();
+			}
+			render();
+		</script>
+	</body>
+</html>
